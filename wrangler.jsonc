@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "countdown",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": false }],
+  // O Cloudflare cria o banco (D1) e o depósito de arquivos (KV) sozinho no primeiro deploy.
+  "d1_databases": [{ "binding": "DB", "database_name": "countdown-db" }],
+  "kv_namespaces": [{ "binding": "FILES" }],
+  // IA grátis do Cloudflare para o CountBot do construtor de sites
+  "ai": { "binding": "AI" },
+  "observability": { "enabled": true }
+}

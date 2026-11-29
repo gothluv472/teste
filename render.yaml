@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: countdown-site
+    runtime: node
+    plan: starter            # plano pago: necessário para o disco que guarda os dados
+    buildCommand: "echo sem dependencias"
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: GOTH_SENHA      # senha do login goth (o Render pede na hora de criar)
+        sync: false
+    disk:
+      name: countdown-dados
+      mountPath: /var/data
+      sizeGB: 1

@@ -1,0 +1,9 @@
+{
+  "name": "countdown-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site da Countdown com contas, pedidos, painel do dev (goth) e registros em .txt",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
